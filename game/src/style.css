@@ -1,0 +1,57 @@
+/* Harborlight: a warm gallery frame around two paintings. */
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; color: #f4ead8;
+  font-family: Georgia, "Times New Roman", serif;
+  background: radial-gradient(1200px 700px at 50% -10%, #2c4a63, #16283a 60%, #0e1a28);
+}
+#app { max-width: 1220px; margin: 0 auto; padding: 18px 22px 26px; }
+header { display: flex; justify-content: space-between; align-items: flex-end; gap: 18px; flex-wrap: wrap; }
+h1 { margin: 0; font-size: 40px; letter-spacing: 1px; color: #ffd98a; text-shadow: 0 2px 0 #7a4d16; }
+.subtitle { margin: 4px 0 0; font-style: italic; color: #c9d6e2; font-size: 16px; }
+.hud { display: flex; gap: 10px; }
+.hud-box {
+  background: rgba(255, 248, 230, 0.08); border: 1px solid rgba(255, 217, 138, 0.45);
+  border-radius: 12px; padding: 7px 14px; text-align: center; min-width: 86px;
+}
+.hud-box.big { background: rgba(255, 217, 138, 0.16); }
+.hud-label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: #ffd98a; }
+.hud-box span:last-child { font-size: 22px; font-weight: bold; }
+#timer-track { height: 12px; border-radius: 7px; background: rgba(255,255,255,0.12); margin: 14px 0 16px; overflow: hidden; }
+#timer-bar { height: 100%; width: 100%; border-radius: 7px; background: linear-gradient(90deg, #ffb347, #ffd98a); transition: width 0.25s linear; }
+#timer-bar.low { background: linear-gradient(90deg, #e05252, #ff8a5c); }
+#panels { position: relative; display: flex; gap: 22px; justify-content: center; }
+figure { margin: 0; text-align: center; }
+canvas {
+  width: 560px; height: 420px; border-radius: 8px; cursor: crosshair; background: #87b5cc;
+  border: 10px solid #6b4423; outline: 3px solid #a97c46;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.55), inset 0 0 0 2px rgba(0,0,0,0.25);
+}
+figcaption { margin-top: 9px; font-style: italic; color: #c9d6e2; }
+#overlay {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 8px;
+  background: rgba(10, 22, 36, 0.72); border-radius: 12px; text-align: center;
+}
+#overlay[hidden] { display: none; }
+#overlay h2 { margin: 0; font-size: 44px; color: #ffd98a; }
+#overlay p { margin: 0; font-size: 19px; }
+button {
+  font-family: inherit; font-size: 16px; cursor: pointer; color: #2b1d0c;
+  background: linear-gradient(#ffe3a3, #ffc65c); border: 1px solid #a97c46;
+  border-radius: 10px; padding: 9px 18px; font-weight: bold;
+}
+button:hover { filter: brightness(1.07); }
+button:active { transform: translateY(1px); }
+footer { margin-top: 16px; text-align: center; }
+.controls { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; align-items: center; }
+.level-btn { background: rgba(255,248,230,0.12); color: #f4ead8; border-color: rgba(255,217,138,0.5); }
+.level-btn.active { background: linear-gradient(#ffe3a3, #ffc65c); color: #2b1d0c; }
+#message { font-size: 18px; min-height: 24px; margin: 12px 0 2px; }
+.keys { color: #93a9bd; font-size: 13px; margin: 2px 0 0; }
+.shake { animation: shake 0.35s; }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-7px); }
+  75% { transform: translateX(7px); }
+}
